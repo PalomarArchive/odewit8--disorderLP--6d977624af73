@@ -1,0 +1,53 @@
+version: "v0.4"
+project:
+  name: "Disorder-induced traveling waves in the stochastic Kuramoto model"
+  description: >-
+    On the square-root population time scale, the phase of a synchronized
+    population of noisy rotators tracks a traveling wave. Its drift depends
+    on the realized imbalance between frequency classes.
+  authors: ["Oscar de Wit"]
+  responsible_maintainers: ["Oscar de Wit"]
+  license: "Apache-2.0"
+classification:
+  arxiv: [math.PR]
+  msc2020: [60K35]
+sources:
+  - title: "Long time dynamics and disorder-induced traveling waves in the stochastic Kuramoto model"
+    authors: ["Eric Luçon", "Christophe Poquet"]
+    id: "arXiv:1505.00497v2"
+    location: "https://arxiv.org/abs/1505.00497v2"
+    relationship: formalizes
+    type: paper
+status:
+  scope: >-
+    The library proves a traveling-wave limit for finite symmetric disorder
+    on the locally constructed synchronized branch. Each indexed class,
+    including the zero-frequency class, has strictly positive mass.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6 (release preparation)"]
+      framework: OpenAI Codex
+      tool_setup: "Interactive proof development with Lean, Lake, Mathlib and delegated proof tasks."
+  spend_usd: "not tracked"
+fidelity:
+  divergences: >-
+    The theorem excludes laws with zero mass at frequency zero. The initial datum belongs to
+    the weighted Sobolev space and must be a limit in probability of empirical measures.
+    The supremum event uses the outer measure induced by the probability law.
+    Global uniqueness of the positive fixed point at nonzero disorder remains open here.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: "The public theorem's type and transitive axiom report have been checked locally."
+alignment:
+  namespace: KuramotoLP
+  statements:
+    - source: "Luçon–Poquet, Theorem 2.3"
+      lean: KuramotoLP.theorem_2_3
+      module: Solution
+      status: adapted
+      note: "The positive class weights and local branch specify the scope above."
