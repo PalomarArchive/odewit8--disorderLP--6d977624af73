@@ -77,16 +77,16 @@ noncomputable def Ψδ (P : Params) (δ x : ℝ) : ℝ :=
   ∑ k, P.lam k * (∫ θ in (0 : ℝ)..(2 * π), cos θ * S δ (P.ω k) θ x) / Z δ (P.ω k) x
 
 /-- Positive Fourier modes in square-summable coordinates. -/
-abbrev L2 := lp (fun _ : ℕ => ℂ) 2
+abbrev L2 := lp (fun _mode : ℕ => ℂ) 2
 
 def freq (n : ℕ) : ℝ := n + 1
 
 lemma freq_pos (n : ℕ) : 0 < freq n := by unfold freq; positivity
 
-def ofMem (f : ℕ → ℂ) (hf : Memℓp f 2) : L2 := ⟨(f : PreLp fun _ : ℕ => ℂ), hf⟩
+def ofMem (f : ℕ → ℂ) (hf : Memℓp f 2) : L2 := ⟨(f : PreLp fun _mode : ℕ => ℂ), hf⟩
 
 /-- Each component carries the square root of the weight of its class. -/
-abbrev Hd (P : Params) := PiLp 2 (fun _ : Idx P.d => L2)
+abbrev Hd (P : Params) := PiLp 2 (fun _class : Idx P.d => L2)
 
 def eN (m : ℤ) (θ : ℝ) : ℂ := Complex.exp (-(m : ℂ) * Complex.I * (θ : ℂ))
 
@@ -187,7 +187,10 @@ attribute [instance] ProbVec.isProb
 
 /-- A vector of probability measures as an element of `H^s_d`, `s < -1/2`. -/
 def ProbVec.toHd {s : ℝ} (hs : s < -1 / 2) (p : ProbVec P) : Hd P :=
-  WithLp.toLp 2 fun k => ((Real.sqrt (P.lam k) : ℝ) : ℂ) • ofMeasure hs (p.μ k)
+  WithLp.toLp 2 fun k =>
+    ofMem (fun n => (Real.sqrt (P.lam k) : ℂ) *
+      (((freq n ^ s : ℝ) : ℂ) * measCoeff (p.μ k) n))
+      ((memℓp_ofMeasure hs (p.μ k)).const_smul (Real.sqrt (P.lam k) : ℂ))
 
 variable (δ : ℝ) (w : ℕ → Idx P.d) (N : ℕ)
 
